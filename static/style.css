@@ -1,0 +1,51 @@
+:root {
+  --ink: #14231f; --muted: #55665f; --line: #cfdad5; --page: #f2f6f4; --green: #12443b; --bright: #0f7a5f; --yellow: #ffb703;
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--page);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header { background: var(--green); color: #fff; padding: 1.6rem max(1.5rem, calc(50vw - 36rem)); }
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; } header p { margin: .3rem 0 0; color: #cfe3dc; }
+h2 { margin: 0; font-size: 1.3rem; } h3 { margin: .7rem 0 .2rem; font-size: 1.05rem; }
+main { max-width: 75rem; margin: 0 auto; padding: 1.5rem; }
+.hint { margin: .2rem 0 .8rem; color: var(--muted); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+button, .button { font: inherit; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid #93a59d; border-radius: 9px; padding: .55rem 1.1rem; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .button:hover { background: #e4eeea; }
+.main, .main:hover { background: var(--bright); border-color: var(--bright); color: #fff; } .main:hover { background: var(--green); }
+.buttons { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+.start { background: #fff; border: 2px dashed #a9bcb4; border-radius: 14px; padding: 1.4rem; }
+.start .hint { margin: 1rem 0 .6rem; }
+.examples { display: flex; flex-wrap: wrap; gap: .7rem; }
+.examples button { display: flex; align-items: center; gap: .7rem; padding: .35rem .9rem .35rem .35rem; font-weight: 500; }
+.examples img { width: 42px; height: 56px; object-fit: cover; border-radius: 6px; }
+
+#message { margin: 1.2rem 0 0; padding: .7rem 1rem; border-radius: 9px; background: #dcefe8; color: #0c4a39; font-weight: 600; }
+#message.warning { background: #fff0c9; color: #694700; } #message.error { background: #fbe0de; color: #96201a; }
+
+.work { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; align-items: start; }
+.photo { position: relative; width: fit-content; margin: 0 auto; touch-action: none; user-select: none; }
+.photo img { display: block; max-width: 100%; max-height: 72vh; }
+.photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo polygon { fill: #0f7a5f2e; stroke: #18c79a; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.corner { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; padding: 0; border-radius: 50%; border: 4px solid #fff; background: #0f7a5fcc; box-shadow: 0 1px 6px #0009; cursor: grab; touch-action: none; }
+.corner:hover { background: var(--yellow); } .corner:active { cursor: grabbing; }
+.tools { display: flex; flex-wrap: wrap; gap: .7rem; margin: .5rem 0 .8rem; justify-content: space-between; }
+.styles { display: flex; } .styles button { border-radius: 0; margin-left: -1px; } .styles button:first-child { border-radius: 9px 0 0 9px; margin: 0; } .styles button:last-child { border-radius: 0 9px 9px 0; }
+.styles [aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.scan { display: grid; place-items: center; min-height: 12rem; margin-bottom: 1rem; transition: opacity .15s; } .scan.busy { opacity: .45; }
+.scan img { max-width: 100%; max-height: 66vh; background: #fff; box-shadow: 0 2px 14px #14231f33; }
+
+.steps { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.steps ol { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; counter-reset: step; }
+.steps li { counter-increment: step; } .steps h3::before { content: counter(step) ". "; color: var(--bright); }
+.steps img { width: 100%; height: 15rem; object-fit: contain; background: #dde7e3; border-radius: 9px; } .steps p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+dialog { border: 0; border-radius: 14px; padding: 1rem; width: min(56rem, calc(100vw - 2rem)); } dialog::backdrop { background: #0b1a16bb; }
+video { width: 100%; border-radius: 9px; background: #000; margin-bottom: .8rem; }
+@media (max-width: 1000px) { .steps ol { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px) { .work { grid-template-columns: minmax(0, 1fr); } .steps ol { grid-template-columns: repeat(2, 1fr); } .steps img { height: 11rem; } main { padding: 1rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

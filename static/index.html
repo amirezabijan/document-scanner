@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document scanner</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/page.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Document scanner</h1>
+    <p>Take a photo of a paper. Get a clean, flat scan.</p>
+  </header>
+
+  <main>
+    <section class="start" id="start" aria-label="Choose a photo">
+      <div class="buttons">
+        <button type="button" class="main" id="choose">Choose a photo</button>
+        <button type="button" id="camera">Use the camera</button>
+        <input type="file" id="file" accept="image/*,.heic,.heif" hidden>
+      </div>
+      <p class="hint">You can also drop a photo here. Or try an example:</p>
+      <div class="examples">
+        <button type="button" data-sample="1-easy"><img src="/samples/1-easy.jpg" alt=""> Easy</button>
+        <button type="button" data-sample="2-shadow"><img src="/samples/2-shadow.jpg" alt=""> Strong shadow</button>
+        <button type="button" data-sample="3-white-table"><img src="/samples/3-white-table.jpg" alt=""> White table</button>
+      </div>
+    </section>
+
+    <p id="message" role="status" aria-live="polite" hidden></p>
+
+    <div class="work" id="work" hidden>
+      <section aria-labelledby="photo-title">
+        <h2 id="photo-title">Photo</h2>
+        <p class="hint">Drag a corner if it is not in the right place.</p>
+        <div class="photo" id="photo">
+          <img id="photo-image" alt="Your photo">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="shape"/></svg>
+        </div>
+      </section>
+
+      <section aria-labelledby="scan-title">
+        <h2 id="scan-title">Scan</h2>
+        <div class="tools">
+          <div class="styles" role="group" aria-label="Style">
+            <button type="button" data-style="bw" aria-pressed="true">Black and white</button>
+            <button type="button" data-style="gray" aria-pressed="false">Gray</button>
+            <button type="button" data-style="color" aria-pressed="false">Color</button>
+          </div>
+          <button type="button" id="turn">Turn</button>
+        </div>
+        <div class="scan" id="scan"><img id="scan-image" alt="The finished scan"></div>
+        <div class="buttons">
+          <a class="button main" id="save-pdf" download="scan.pdf">Save as PDF</a>
+          <a class="button" id="save-png" download="scan.png">Save as picture</a>
+        </div>
+      </section>
+
+      <section class="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">How it works, step by step</h2>
+        <ol>
+          <li><img data-step="gray" alt="The photo in gray"><h3>Gray and smooth</h3><p>Color is not needed to find the paper. A little blur removes small dots.</p></li>
+          <li><img data-step="edges" alt="White lines on black"><h3>Find edges</h3><p>White lines show where the brightness changes quickly.</p></li>
+          <li><img data-step="outline" alt="The photo with a green outline"><h3>Find the paper</h3><p>The biggest shape with four corners is the paper.</p></li>
+          <li><img data-step="flat" alt="The paper from above"><h3>Make it flat</h3><p>The four corners are pulled into a rectangle.</p></li>
+          <li><img data-step="even" alt="The paper without shadow"><h3>Remove shadow</h3><p>The page is divided by the light on the empty paper.</p></li>
+          <li><img data-step="result" alt="The finished page"><h3>Clean result</h3><p>Each dot is compared with the dots around it.</p></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="camera-window" aria-label="Camera">
+    <video id="video" autoplay playsinline muted></video>
+    <div class="buttons">
+      <button type="button" class="main" id="shoot">Take photo</button>
+      <button type="button" id="close-camera">Close</button>
+    </div>
+  </dialog>
+</body>
+</html>
