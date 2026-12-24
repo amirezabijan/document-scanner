@@ -11,7 +11,7 @@ Take a photo of a paper. The app finds the paper, makes it flat, removes shadows
 
 ## Start it
 
-You need Python 3.11 or newer. In a terminal, inside this folder:
+You need Python 3.12 or newer. In a terminal, inside this folder:
 
 ```bash
 python3 -m venv .venv
