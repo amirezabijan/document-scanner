@@ -77,6 +77,8 @@ def test_wrong_requests_get_a_clear_message(client, picture):
         ("/api/scan", {"photo": as_file(image), "corners": '[["a", 1], [1, 2]]'}),
         ("/api/scan", {"photo": as_file(image), "corners": "[[0,0],[1,1],[1,0],[0,1]]"}),
         ("/api/scan", {"photo": as_file(image), "corners": good, "style": "gold"}),
+        ("/api/scan", {"photo": as_file(image), "corners": good, "ratio": "wide"}),
+        ("/api/scan", {"photo": as_file(image), "corners": good, "ratio": "nan"}),
     ]:
         response = client.post(address, data=data)
         assert response.status_code == 400, (address, data)

@@ -25,8 +25,9 @@ Then open <http://127.0.0.1:5050>. After the installation it works without inter
 
 1. Choose a photo, use the camera, or click an example.
 2. Check the four corners. Drag a corner if it is in the wrong place, or move it with the arrow keys.
-3. Choose black and white, gray or color. **Turn** rotates the page.
-4. Save it as a PDF or a picture.
+3. Choose a size: free, A4, 1:1, 4:3, 16:9 or 9:16. Drag the frame to choose which part of the page to keep.
+4. Choose black and white, gray or color. **Turn** rotates the page.
+5. Save it as a PDF or a picture.
 
 The app runs on your own computer and does not save your photos.
 
@@ -39,7 +40,7 @@ The app runs on your own computer and does not save your photos.
 | `static/` | The page: HTML, CSS and JavaScript |
 | `samples/make_samples.py` | Draws the three example photos |
 | `samples/measure.py` | Measures how often the paper is found |
-| `tests/` | 24 automatic tests |
+| `tests/` | 35 automatic tests |
 
 ## Test it
 

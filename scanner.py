@@ -114,13 +114,20 @@ def check_corners(corners):
     return corners
 
 
-def flatten(photo, corners):
-    """Step 4. Pull the four corners to the corners of a rectangle, as if the camera was exactly above."""
+def flatten(photo, corners, ratio=None):
+    """Step 4. Pull the four corners to the corners of a rectangle, as if the camera was exactly above.
+
+    `ratio` is width divided by height, for example 1 for a square. Without it, the paper keeps its own shape.
+    """
     height, width = photo.shape[:2]
     top_left, top_right, bottom_right, bottom_left = source = np.float32(check_corners(corners) * [width, height])
     # The longer of two opposite sides gives the size, so no detail is lost.
     new_width = max(1, round(float(max(np.linalg.norm(top_right - top_left), np.linalg.norm(bottom_right - bottom_left)))))
     new_height = max(1, round(float(max(np.linalg.norm(bottom_left - top_left), np.linalg.norm(bottom_right - top_right)))))
+    if ratio:
+        # Keep the same number of pixels, but with exactly the chosen shape.
+        area = new_width * new_height
+        new_width, new_height = max(1, round((area * ratio) ** 0.5)), max(1, round((area / ratio) ** 0.5))
     target = np.float32([[0, 0], [new_width, 0], [new_width, new_height], [0, new_height]])
     matrix = cv2.getPerspectiveTransform(source, target)
     return cv2.warpPerspective(photo, matrix, (new_width, new_height), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
@@ -153,11 +160,13 @@ def black_and_white(page):
     return cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, size, 15)
 
 
-def scan(photo, corners, style="bw"):
+def scan(photo, corners, style="bw", ratio=None):
     """Steps 4 to 6 together. Returns the picture after each step."""
     if style not in STYLES:
         raise ValueError(f"The style must be one of: {', '.join(STYLES)}.")
-    flat = trim(flatten(photo, corners))
+    if ratio is not None and not 0.2 <= ratio <= 5:
+        raise ValueError("The size must be between 1:5 and 5:1.")
+    flat = trim(flatten(photo, corners, ratio))
     even = even_light(flat)
     if style == "color":
         result = even

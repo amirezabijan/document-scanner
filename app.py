@@ -54,6 +54,14 @@ def read_corners():
         abort(400, message)
 
 
+def read_ratio():
+    """The chosen size as width divided by height. Nothing means "free size"."""
+    try:
+        return float(request.form["ratio"]) if request.form.get("ratio") else None
+    except ValueError:
+        abort(400, "The size is not a number.")
+
+
 def as_data_url(picture, kind="jpg"):
     """Pack a picture as text, so that one JSON answer can carry several pictures."""
     _, data = cv2.imencode(f".{kind}", picture)
@@ -89,7 +97,7 @@ def make_scan():
     """Make the scan from the photo and the corners. Sends back the pictures of steps 4 to 6."""
     photo, corners = read_photo(), read_corners()
     try:
-        pictures = scanner.scan(photo, corners, request.form.get("style", "bw"))
+        pictures = scanner.scan(photo, corners, request.form.get("style", "bw"), read_ratio())
     except ValueError as error:
         abort(400, str(error))
     result = pictures["result"]

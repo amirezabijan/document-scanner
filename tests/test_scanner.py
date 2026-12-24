@@ -77,3 +77,17 @@ def test_turning_the_corner_list_turns_the_page():
     normal = scanner.flatten(photo, SQUARE)
     turned = scanner.flatten(photo, SQUARE[-1:] + SQUARE[:-1])
     assert np.abs(cv2.rotate(normal, cv2.ROTATE_90_CLOCKWISE).astype(int) - turned).mean() < 6
+
+
+@pytest.mark.parametrize("ratio", [1, 4 / 3, 16 / 9, 9 / 16, 2 ** -0.5])
+def test_a_chosen_size_gives_exactly_this_shape(ratio):
+    photo, truth = make_photo(np.random.default_rng(4))
+    height, width = scanner.scan(photo, truth, "bw", ratio)["result"].shape
+    assert abs(width - height * ratio) <= 2
+
+
+@pytest.mark.parametrize("ratio", [0, -1, 0.01, 100, float("nan"), float("inf")])
+def test_impossible_sizes_are_refused(ratio):
+    photo, truth = make_photo(np.random.default_rng(4), size=(300, 400))
+    with pytest.raises(ValueError):
+        scanner.scan(photo, truth, "bw", ratio)

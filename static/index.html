@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Document scanner</title>
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/page.js" defer></script>
+  <link rel="stylesheet" href="/static/style.css?v=2">
+  <script src="/static/page.js?v=2" defer></script>
 </head>
 <body>
   <header>
@@ -15,7 +15,7 @@
   </header>
 
   <main>
-    <section class="start" id="start" aria-label="Choose a photo">
+    <section class="card start" id="start" aria-label="Choose a photo">
       <div class="buttons">
         <button type="button" class="main" id="choose">Choose a photo</button>
         <button type="button" id="camera">Use the camera</button>
@@ -32,25 +32,36 @@
     <p id="message" role="status" aria-live="polite" hidden></p>
 
     <div class="work" id="work" hidden>
-      <section aria-labelledby="photo-title">
+      <section class="card" aria-labelledby="photo-title">
         <h2 id="photo-title">Photo</h2>
-        <p class="hint">Drag a corner if it is not in the right place.</p>
+        <div class="tools">
+          <div class="choice" role="group" aria-label="Size">
+            <button type="button" data-ratio="" aria-pressed="true">Free</button>
+            <button type="button" data-ratio="a4" aria-pressed="false">A4</button>
+            <button type="button" data-ratio="1" aria-pressed="false">1:1</button>
+            <button type="button" data-ratio="4/3" aria-pressed="false">4:3</button>
+            <button type="button" data-ratio="16/9" aria-pressed="false">16:9</button>
+            <button type="button" data-ratio="9/16" aria-pressed="false">9:16</button>
+          </div>
+        </div>
+        <p class="hint" id="corner-hint"></p>
         <div class="photo" id="photo">
           <img id="photo-image" alt="Your photo">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="shape"/></svg>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="outside"/><polygon id="shape"/></svg>
         </div>
       </section>
 
-      <section aria-labelledby="scan-title">
+      <section class="card" aria-labelledby="scan-title">
         <h2 id="scan-title">Scan</h2>
         <div class="tools">
-          <div class="styles" role="group" aria-label="Style">
+          <div class="choice" role="group" aria-label="Style">
             <button type="button" data-style="bw" aria-pressed="true">Black and white</button>
             <button type="button" data-style="gray" aria-pressed="false">Gray</button>
             <button type="button" data-style="color" aria-pressed="false">Color</button>
           </div>
           <button type="button" id="turn">Turn</button>
         </div>
+        <p class="hint" id="scan-size">&nbsp;</p>
         <div class="scan" id="scan"><img id="scan-image" alt="The finished scan"></div>
         <div class="buttons">
           <a class="button main" id="save-pdf" download="scan.pdf">Save as PDF</a>
@@ -58,7 +69,7 @@
         </div>
       </section>
 
-      <section class="steps" aria-labelledby="steps-title">
+      <section class="card steps" aria-labelledby="steps-title">
         <h2 id="steps-title">How it works, step by step</h2>
         <ol>
           <li><img data-step="gray" alt="The photo in gray"><h3>Gray and smooth</h3><p>Color is not needed to find the paper. A little blur removes small dots.</p></li>
